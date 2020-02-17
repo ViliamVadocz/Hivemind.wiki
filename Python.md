@@ -2,7 +2,7 @@ Check out the [General Overview](https://github.com/ViliamVadocz/Hivemind/wiki/G
 
 ## DroneAgent
 
-You will need a class that inherits from `DroneAgent` and specifies some class attributes. It should looks like this:
+You will need a class that inherits from `DroneAgent` and specifies some class attributes. It should look like this:
 
 ```python
 class Drone(DroneAgent):
@@ -13,8 +13,6 @@ class Drone(DroneAgent):
     # Name of your hivemind that shows up in the console.
     hive_name = 'My Python Hivemind'
 ```
-
-Since you are using python you do not need to specify the `exec_path`.
 
 ## PythonHivemind
 
