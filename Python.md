@@ -1,5 +1,3 @@
-# Python Hivemind
-
 Check out the [General Overview](https://github.com/ViliamVadocz/Hivemind/wiki/General-Overview) first, since this gets into more detail.
 
 ## DroneAgent
