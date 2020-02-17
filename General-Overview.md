@@ -1,5 +1,3 @@
-# General Overview
-
 ## Ingredients
 
 - a bot configuration file
