@@ -1,4 +1,4 @@
-# Welcome to the Hivemind wiki!
+## Welcome to the Hivemind wiki!
 
 If you have no idea what this is, I recommend checking out the [RLBot framework](rlbot.org).
 
