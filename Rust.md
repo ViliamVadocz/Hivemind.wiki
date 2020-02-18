@@ -11,7 +11,7 @@ class Drone(DroneAgent):
     # Bots with the same key will be part of the same hivemind.
     hive_key = 'super_unique_key_please_change_this'
     # Name of your hivemind that shows up in the console.
-    hive_name = 'My Python Hivemind'
+    hive_name = 'My Rust Hivemind'
 ```
 
 The `hive_path` is not the path to the executable, but rather the `SubprocessHivemind`.
