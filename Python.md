@@ -56,9 +56,3 @@ self.ball_prediction = self.get_ball_prediction_struct
 ```
 
 This makes it almost identical to normal Python bots.
-
-# Behind the Scenes
-
-Here's some explanation of how it all works.
-
-TODO
