@@ -40,7 +40,9 @@ class DroneAgent(BaseIndependentAgent):
         raise FileNotFoundError('Could not find file: {self.hive_path}')
 ```
 
-Lets break it down. First, you have your class attributes which are set to `None`; you are meant to specify them. The `__init__()` method makes sure you did so. When the RLBot framework tries to start your bot it sees it inherits from `BaseIndependentAgent` and runs the `run_independently()` and `get_helper_process_request()` methods. The former does nothing. The latter is much more interesting: It creates a team-specific key and then requests a `BotHelperProcess` on the path you specified. This will find your `PythonHivemind` or `SubprocessHivemind` which inherit from `BotHelperProcess` and get started if they haven't been already.
+Lets break it down:
+
+First, you have your class attributes which are set to `None`; you are meant to specify them. The `__init__()` method makes sure you did so. When the RLBot framework tries to start your bot it sees it inherits from `BaseIndependentAgent` and runs the `run_independently()` and `get_helper_process_request()` methods. The former does nothing. The latter is much more interesting: It creates a team-specific key and then requests a `BotHelperProcess` on the path you specified. This will find your Hivemind (e.g. `PythonHivemind` or `SubprocessHivemind`) which inherits from `BotHelperProcess` and gets started if it has not been started already.
 
 ## PythonHivemind
 
