@@ -1,0 +1,61 @@
+Some explanation for how it all works.
+
+## DroneAgent
+
+This is all it is:
+
+```python
+class DroneAgent(BaseIndependentAgent):
+    # Relative path to the hivemind helperprocess python file.
+    hive_path = None
+    # Bots with the same key will be part of the same hivemind.
+    hive_key = None
+    # Name of your hivemind that shows up in the console.
+    hive_name = None
+
+    def __init__(self, name, team, index):
+        super().__init__(name, team, index)
+        if self.hive_path is None:
+            raise NotImplementedError('You need to specify a path to the hivemind file.')
+        if self.hive_key is None:
+            raise NotImplementedError('You need to specify a key for your hivemind.')
+        if self.hive_name is None:
+            raise NotImplementedError('You need to specify a name for your hivemind.')
+    
+    def run_independently(self, terminate_request_event):
+        pass
+
+    def get_helper_process_request(self) -> HelperProcessRequest:
+        if os.path.isfile(self.hive_path):
+            # Appends team to key so that each team has its own hivemind.
+            key = f'{self.hive_key}{self.team}'
+            
+            # Creates request for helper process.
+            options = {
+                'name': self.hive_name
+            }
+
+            return HelperProcessRequest(self.hive_path, key, options=options)
+
+        raise FileNotFoundError('Could not find file: {self.hive_path}')
+```
+
+Lets break it down. First, you have your class attributes which are set to `None`; you are meant to specify them. The `__init__()` method makes sure you did so. When the RLBot framework tries to start your bot it sees it inherits from `BaseIndependentAgent` and runs the `run_independently()` and `get_helper_process_request()` methods. The former does nothing. The latter is much more interesting: It creates a team-specific key and then requests a `BotHelperProcess` on the path you specified. This will find your `PythonHivemind` or `SubprocessHivemind` which inherit from `BotHelperProcess` and get started if they haven't been already.
+
+## PythonHivemind
+
+The code is a bit long, so open up `rlbot.agents.hivemind.python_hivemind` if you want to read along. The comments should be plentiful, but I will at least cover the general idea behind it.
+
+TODO
+
+## SubprocessHivemind
+
+TODO
+
+## Rust Hive Framework
+
+TODO
+
+
+
+
