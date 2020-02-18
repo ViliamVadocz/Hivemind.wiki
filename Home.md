@@ -1,6 +1,6 @@
 ## Welcome to the Hivemind wiki!
 
-If you have no idea what this is, I recommend checking out the [RLBot framework](rlbot.org).
+If you have no idea what this is, I recommend checking out the [RLBot framework](https://www.rlbot.org).
 
 The code in this repository is for hivemind bots for Rocket League. Hivemind bots are bots which are all controlled by a single process, and so they can coordinate as if they were all just limbs of a larger body.
 
