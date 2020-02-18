@@ -1,4 +1,4 @@
-Some explanation for how it all works.
+Some more in-depth explanations for how it all works. This is useful if you want to debug or help me make the code better. Of course, nothing beats just reading the code. The comments should be plentiful (at least the Python bits).
 
 ## DroneAgent
 
@@ -44,7 +44,7 @@ Lets break it down. First, you have your class attributes which are set to `None
 
 ## PythonHivemind
 
-The code is a bit long, so open up `rlbot.agents.hivemind.python_hivemind` if you want to read along. The comments should be plentiful, but I will at least cover the general idea behind it.
+The code is a bit long, so open up `rlbot.agents.hivemind.python_hivemind` if you want to read along.
 
 TODO
 
