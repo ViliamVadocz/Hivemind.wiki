@@ -2,7 +2,7 @@ Check out the [General Overview](https://github.com/ViliamVadocz/Hivemind/wiki/G
 
 ## DroneAgent
 
-You will need a class that inherits from `DroneAgent` and specifies some class attributes. It should looks like this:
+You will need a class that inherits from `DroneAgent` and specifies some class attributes. It should look like this:
 
 ```python
 class Drone(DroneAgent):
