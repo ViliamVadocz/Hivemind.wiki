@@ -75,9 +75,3 @@ Important differences from the normal Rust bot framework:
 - `tick` expects a return of `Vec<ControllerState>` instead of just one `ControllerState`. The first input will be sent to the first index in drone_indices, and so forth.
 
 Otherwise it is pretty much the same as a normal Rust bot. For more info on those, check out the [rlbot-rust documentation](https://docs.rs/rlbot/0.5.0/rlbot/). It is a bit old though, so a safer bet might be to ask on the RLBot Discord.
-
-## Behind the Scenes
-
-Here's some explanation of how it all works.
-
-TODO
