@@ -1,3 +1,5 @@
+A quick explanation of what you will need to make your own hivemind.
+
 ## Ingredients
 
 - a bot configuration file
