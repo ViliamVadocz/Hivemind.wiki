@@ -37,9 +37,11 @@ Official documentation: [The RLBot wiki](https://github.com/RLBot/RLBot/wiki/Bot
 RLBot needs an agent to request the hivemind (subclass of `BotHelperRequest`). `DroneAgent` inherits from `BaseIndependentAgent` and does just that. I abstracted away all the hassle of making a request. All you need now is just to subclass it like this:
 
 ```python
+from pathlib import Path
+
 class Drone(DroneAgent):
-    # Relative path to the hivemind file.
-    hive_path = './some/relative/path.py'
+    # Path to the hivemind file.
+    hive_path = str(Path(__file__).parent / 'hive.py')
     # Bots with the same key will be part of the same hivemind.
     hive_key = 'my_unique_hivemind_key'
     # Name of your hivemind that shows up in the console.
