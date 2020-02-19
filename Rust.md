@@ -6,8 +6,8 @@ You will need a class that inherits from `DroneAgent` and specifies some class a
 
 ```python
 class Drone(DroneAgent):
-    # Relative path to the hivemind file.
-    hive_path = './some/relative/path.py'
+    # Path to the hivemind file.
+    hive_path = __file__
     # Bots with the same key will be part of the same hivemind.
     hive_key = 'super_unique_key_please_change_this'
     # Name of your hivemind that shows up in the console.
