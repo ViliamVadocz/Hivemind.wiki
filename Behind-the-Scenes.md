@@ -59,7 +59,7 @@ This is how it starts the process:
 ```python
 # Starts the process.
 # The drone indices are all the numbers after --drone-indices.
-# example.exe --rlbot-verson 1.35.5 --rlbot-dll-directory some/directory/dll/ --drone-indices 0 1 2 3 4
+# example.exe --rlbot-version 1.35.5 --rlbot-dll-directory some/directory/dll/ --drone-indices 0,1,2,3,4,5
 process = Popen(
     [
         self.exec_path,
@@ -67,9 +67,8 @@ process = Popen(
         rlbot.__version__,
         '--rlbot-dll-directory',
         get_dll_directory(),
-        '--drone-indices'
-    ] + [
-        str(index) for index in self.drone_indices
+        '--drone-indices',
+        ','.join([str(index) for index in self.drone_indices])
     ]
 )
 ```
