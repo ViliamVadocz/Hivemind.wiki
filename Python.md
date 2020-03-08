@@ -5,6 +5,9 @@ Check out the [General Overview](https://github.com/ViliamVadocz/Hivemind/wiki/G
 You will need a class that inherits from `DroneAgent` and specifies some class attributes. It should look like this:
 
 ```python
+from rlbot.agents.hivemind.drone_agent import DroneAgent
+
+
 class Drone(DroneAgent):
     # Path to the hivemind file.
     hive_path = __file__
@@ -19,6 +22,14 @@ class Drone(DroneAgent):
 This is where all your bot logic goes. The `PythonHivemind` is a subclass of `BotHelperProcess`. Here's a basic template for what a your python hivemind should look like:
 
 ```python
+
+from typing import Dict
+
+from rlbot.utils.structures.bot_input_struct import PlayerInput
+from rlbot.utils.structures.game_data_struct import GameTickPacket
+from rlbot.agents.hivemind.python_hivemind import PythonHivemind
+
+
 class MyVeryOwnHivemind(PythonHivemind):
 
     def initialize_hive(self, packet: GameTickPacket) -> None:
