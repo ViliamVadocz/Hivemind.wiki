@@ -51,18 +51,20 @@ impl rlbot::Hivemind for MyHivemind {
         self.drone_indices = indices;
     }
 
-    fn tick(&mut self, packet: &rlbot::GameTickPacket) -> Vec<rlbot::ControllerState> {
-
-        let mut inputs: Vec<rlbot::ControllerState> = vec![];
-        for _index in self.drone_indices.iter() {
+    fn tick(&mut self, packet: &rlbot::GameTickPacket) -> Vec<(usize, rlbot::ControllerState)> {
+        let mut inputs: Vec<(usize, rlbot::ControllerState)> = vec![];
+        for &index in self.drone_indices.iter() {
             inputs.push(
-                rlbot::ControllerState {
-                    throttle: 1.0,
-                    ..Default::default()
-                }
+                (
+                    index,
+                    rlbot::ControllerState {
+                        throttle: 1.0,
+                        steer: 1.0,
+                        ..Default::default()
+                    }
+                )
             );
         }
-
         inputs
     }
 }
@@ -72,6 +74,6 @@ Important differences from the normal Rust bot framework:
 
 - `run_hive` instead of `run_bot`. It also expects a struct which implements the `Hivemind` trait.
 - instead of `set_player_index` there is `set_drone_indices` which gives you a `Vec<usize>`.
-- `tick` expects a return of `Vec<ControllerState>` instead of just one `ControllerState`. The first input will be sent to the first index in drone_indices, and so forth.
+- `tick` expects a return of `Vec<(usize, ControllerState)>` instead of just one `ControllerState`. Each tuple represents an input and the index of the bot it should be given to.
 
 Otherwise it is pretty much the same as a normal Rust bot. For more info on those, check out the [rlbot-rust documentation](https://docs.rs/rlbot/0.5.0/rlbot/). It is a bit old though, so a safer bet might be to ask on the RLBot Discord.
