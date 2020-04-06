@@ -13,8 +13,4 @@ Next on the list:
 
 - Java / Kotlin
 
-~~**Disclaimer:** 
-This repository is experimental. I will make a proper pull request to the RLBot framework once I am happy with how everything works.
-You will need to use a copy of the python and rust frameworks from this repository, because they have code that is not yet a part of rlbot. Look at the examples for relevant setup (such as using a local rlbot package in rust).~~
-
 In the case that you have further question that are not answered in this wiki, feel free to contact me on Discord `@Calculated_Will#4544`. I would be happy to help you out.
