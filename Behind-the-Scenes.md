@@ -5,8 +5,14 @@ Some more in-depth explanations for how it all works. This is useful if you want
 This is all it is:
 
 ```python
+import os
+
+from rlbot.agents.base_independent_agent import BaseIndependentAgent
+from rlbot.botmanager.helper_process_request import HelperProcessRequest
+
+
 class DroneAgent(BaseIndependentAgent):
-    # Relative path to the hivemind helperprocess python file.
+    # Path to the hivemind helperprocess python file.
     hive_path = None
     # Bots with the same key will be part of the same hivemind.
     hive_key = None
@@ -21,23 +27,24 @@ class DroneAgent(BaseIndependentAgent):
             raise NotImplementedError('You need to specify a key for your hivemind.')
         if self.hive_name is None:
             raise NotImplementedError('You need to specify a name for your hivemind.')
-    
+
     def run_independently(self, terminate_request_event):
         pass
 
     def get_helper_process_request(self) -> HelperProcessRequest:
-        if os.path.isfile(self.hive_path):
-            # Appends team to key so that each team has its own hivemind.
-            key = f'{self.hive_key}{self.team}'
-            
-            # Creates request for helper process.
-            options = {
-                'name': self.hive_name
-            }
+        if not os.path.isfile(self.hive_path):
+            raise FileNotFoundError(f'Could not find file: {self.hive_path}')
 
-            return HelperProcessRequest(self.hive_path, key, options=options)
+        # Appends hive_path to key so that hiveminds in different places don't compete.
+        # Appends team to key so that each team has its own hivemind.
+        key = f'{self.hive_path}{self.hive_key}{self.team}'
 
-        raise FileNotFoundError('Could not find file: {self.hive_path}')
+        # Creates request for helper process.
+        options = {
+            'name': self.hive_name
+        }
+
+        return HelperProcessRequest(self.hive_path, key, options=options)
 ```
 
 Lets break it down:
