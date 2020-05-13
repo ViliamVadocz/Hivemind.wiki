@@ -4,6 +4,8 @@ If you have no idea what this is, I recommend checking out the [RLBot framework]
 
 Hivemind bots are processes which give control of their car over to a single hivemind process. This then takes in game tick packets and sends out outputs to each. This allows for much easier coordination because it is as if they all shared state and were in perfect synchronisation. You can think of bots in a hivemind as just limbs of a larger body.
 
+If you don't know where to start, look at the [General Overview](https://github.com/ViliamVadocz/Hivemind/wiki/General-Overview).
+
 Currently supported languages:
 
 - Python
