@@ -2,7 +2,7 @@ Check out the [General Overview](https://github.com/ViliamVadocz/Hivemind/wiki/G
 
 ## Creating a hive
 
-When creating a Java/Kotlin hivemind it is recommended to start from the [Java hivemind template](https://github.com/NicEastvillage/RLBotJavaHivemindTemplate). It is very similar to a normal Java bot. The main differences are, that you instead create a class implementing the `Hivemind` interface. Then create a `HivemindManager` that creates your hivemind. And then you open a `HivemindSocketServer`. It will look a bit like this:
+When creating a Java/Kotlin hivemind it is recommended to start from the [Java hivemind template](https://github.com/NicEastvillage/RLBotJavaHivemindTemplate). It is very similar to a normal Java bot. The main differences are that you instead create a class implementing the `Hivemind` interface. Then create a `HivemindManager` that creates your hivemind. And then you open a `HivemindSocketServer`. It will look a bit like this:
 
 ```java
 HivemindManager hivemindManager = new HivemindManager(team -> new MyHivemind(team));
@@ -24,5 +24,5 @@ The `processInput` method has to return a mapping of indices to `ControllerState
 
 ## Rendering
 
-Since a hivemind is not a `Bot`, it cannot use the `BotLoopRenderer`. Instead you should use `NamedRenderer` which are also explained on the [JavaExampleBot wiki](https://github.com/RLBot/RLBotJavaExample/wiki/Rendering). You could for isntance make a renderer using your hivemind's name and use that as your default renderer. Remember to start and finish the render packets.
+Since a hivemind is not a `Bot`, it cannot use the `BotLoopRenderer`. Instead you should use `NamedRenderer` which is also explained in the [JavaExampleBot wiki](https://github.com/RLBot/RLBotJavaExample/wiki/Rendering). You could, for instance, make a renderer using your hivemind's name and use that as your default renderer. Remember to start and finish the render packets.
 
