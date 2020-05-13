@@ -12,8 +12,9 @@ For Python and Rust:
 
 For Java or Kotlin:
 - an `ExecutableWithSocketAgent` with a custom port
-- a class what starts a `HivemindManager
 - a class that implements `Hivemind` with your bot logic
+- An instance of a `HivemindManager` and a `HiveSocketServer`
+
 
 ## Bot configuration file
 
