@@ -84,6 +84,10 @@ process = Popen(
 
 TODO
 
+## Java and Kotlin HiveManager
 
+TODO
 
+## Java and Kotlin Hivemind
 
+TODO
