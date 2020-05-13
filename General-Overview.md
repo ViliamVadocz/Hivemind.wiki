@@ -80,7 +80,9 @@ It collects the drone indices and then launches the process that is found on the
 
 ## HivemindManager
 
-Acts in a similar way to the BotManager. It registers new bots and adds them to the drones a hivemind has under its control. You would do something like this to create it (this code would be in the location that your `java_executable_path` points to.
+This section only applies to Java and Kotlin.
+
+The `HivemindManager` acts in a similar way to the `BotManager`. It registers new bots and adds them to the drones a hivemind has under its control. You would do something like this to create it (this code would be in the location that your `java_executable_path` points to):
 
 ```java
 HivemindManager hivemindManager = new HivemindManager(MyHivemind::new);
