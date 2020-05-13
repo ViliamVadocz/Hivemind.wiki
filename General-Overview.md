@@ -4,9 +4,16 @@ A quick explanation of what you will need to make your own hivemind.
 
 - a bot configuration file
 - an appearance configuration file
+
+For Python and Rust:
 - a dummy `DroneAgent` to request a `BotHelperProcess`
 - a subclass of `BotHelperProcess` (e.g. `PythonHivemind` or `SubprocessHivemind`)
 - your bot logic (for Python this is inside the `PythonHivemind`, for Rust this is in an executable)
+
+For Java or Kotlin:
+- an `ExecutableWithSocketAgent` with a custom port
+- a class what starts a `HivemindManager
+- a class that implements `Hivemind` with your bot logic
 
 ## Bot configuration file
 
@@ -26,7 +33,16 @@ name = Drone
 
 The official config documentation is [here](https://github.com/RLBot/RLBot/wiki/Config-File-Documentation).
 
-`python_file` points to the file with your class that inherits from `DroneAgent`.
+`python_file` points to the file with your class that inherits from `DroneAgent` (or `ExecutableWithSocketAgent` for Java and Kotlin).
+
+Java and Kotlin will have an extra parameter that looks something like this: 
+
+```
+[Bot Parameters]
+java_executable_path = ../RLBotJavaHivemindTemplate/bin/RLBotJavaHivemindTemplate.bat
+```
+
+See the example repositories for guidance.
 
 ## Appearance file
 
@@ -61,6 +77,23 @@ The drone indices are collected and after a small bit of setup, the `initialize_
 
 - `SubprocessHivemind`:
 It collects the drone indices and then launches the process that is found on the `exec_path` attribute with several arguments including the drone indices. The Rust framework takes it from there. Check out the Rust page for more information.
+
+## HivemindManager
+
+Acts in a similar way to the BotManager. It registers new bots and adds them to the drones a hivemind has under its control. You would do something like this to create it (this code would be in the location that your `java_executable_path` points to.
+
+```java
+HivemindManager hivemindManager = new HivemindManager(MyHivemind::new);
+int port = PortReader.readPortFromArgs(args).orElseGet(() -> {
+    System.out.println("Could not read port from args, using default!");
+    return DEFAULT_PORT;
+});
+
+HiveSocketServer server = new HiveSocketServer(port, hivemindManager);
+new Thread(server::start).start();
+```
+
+See the Java and Kotlin page for more information.
 
 ## The Bot Logic
 
